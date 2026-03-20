@@ -6,6 +6,7 @@ export interface AssemblyConstituency {
   dataYear: string; 
   partsCount: number; 
   price: number;
+  sirReady?: boolean; // New flag for SIR 2026 status
 }
 
 export interface StateData {
@@ -14,6 +15,7 @@ export interface StateData {
   code: string;
   totalSeats: number;
   acs: AssemblyConstituency[];
+  sirProgress?: number; // 0-100 progress for SIR 2026
 }
 
 export interface NewsItem {
@@ -25,7 +27,7 @@ export interface NewsItem {
   image?: string;
 }
 
-export type ViewState = 'HOME' | 'STATE_VIEW' | 'CONTACT' | 'NEWS' | 'PRINTING' | 'APP_DEV' | 'SURVEY' | 'DATA_CONVERSION' | 'FREE_TOOLS' | 'FORM20';
+export type ViewState = 'HOME' | 'STATE_VIEW' | 'CONTACT' | 'NEWS' | 'PRINTING' | 'APP_DEV' | 'SURVEY' | 'DATA_CONVERSION' | 'FREE_TOOLS' | 'FORM20' | 'SIR_2026';
 
 export interface AIResponse {
   text: string;

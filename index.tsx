@@ -1,3 +1,4 @@
+
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -10,11 +11,14 @@ interface ErrorBoundaryState {
   hasError: boolean;
 }
 
-// Explicitly extend Component from react and use constructor to ensure this.props is correctly typed and available
+// Fixed property existence errors by explicitly extending Component and providing type annotations for state
 class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  // Fix: Explicitly declare state to resolve Property 'state' does not exist on type 'ErrorBoundary'
+  public state: ErrorBoundaryState = { hasError: false };
+
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false };
+    // State is initialized above; super(props) ensures this.props is available
   }
 
   static getDerivedStateFromError(_: Error): ErrorBoundaryState {
@@ -26,6 +30,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   }
 
   render(): ReactNode {
+    // Accessing this.state safely after inheriting from Component
     if (this.state.hasError) {
       return (
         <div style={{
@@ -58,7 +63,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       );
     }
 
-    // Accessing children from props safely and ensuring a valid ReactNode is returned
+    // Accessing children from props safely as this.props is correctly typed via Component generics
     return this.props.children || null;
   }
 }
